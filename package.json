@@ -1,0 +1,30 @@
+{
+  "name": "zapier-autotouch",
+  "version": "1.0.0",
+  "description": "Official Zapier Platform CLI integration for Autotouch — manage B2B leads and companies via the Autotouch API.",
+  "main": "index.js",
+  "license": "MIT",
+  "author": {
+    "name": "Autotouch AI",
+    "email": "nic@autotouch.ai",
+    "url": "https://www.autotouch.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Autotouch-AI/zapier-autotouch.git"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "validate": "zapier-platform validate"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.4.0"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4",
+    "zapier-platform-cli": "19.4.0"
+  }
+}
