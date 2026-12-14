@@ -1,8 +1,10 @@
-const { BASE_URL, COMPANY_SAMPLE, COMPANY_OUTPUT_FIELDS } = require('../lib');
+const { BASE_URL, COMPANY_SAMPLE, COMPANY_OUTPUT_FIELDS, normalizeIsoTimestamps } = require('../lib');
 
 const perform = async (z, bundle) => {
   const body = {
     qualified_only: Boolean(bundle.inputData && bundle.inputData.qualified_only),
+    sort: 'created_at',
+    order: 'desc',
     limit: 25,
   };
   if (bundle.inputData && bundle.inputData.search) {
@@ -16,7 +18,7 @@ const perform = async (z, bundle) => {
   });
 
   const companies = (response.data && response.data.companies) || [];
-  return companies;
+  return companies.map(normalizeIsoTimestamps);
 };
 
 module.exports = {

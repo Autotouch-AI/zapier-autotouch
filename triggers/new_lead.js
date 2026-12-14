@@ -1,8 +1,9 @@
-const { BASE_URL, LEAD_SAMPLE, LEAD_OUTPUT_FIELDS } = require('../lib');
+const { BASE_URL, LEAD_SAMPLE, LEAD_OUTPUT_FIELDS, normalizeIsoTimestamps } = require('../lib');
 
 const perform = async (z, bundle) => {
   const body = {
     pagination: { limit: 25 },
+    sort: [{ field: 'created_at', direction: 'desc' }],
   };
   if (bundle.inputData && bundle.inputData.search) {
     body.search = bundle.inputData.search;
@@ -15,7 +16,7 @@ const perform = async (z, bundle) => {
   });
 
   const leads = (response.data && response.data.leads) || [];
-  return leads;
+  return leads.map(normalizeIsoTimestamps);
 };
 
 module.exports = {

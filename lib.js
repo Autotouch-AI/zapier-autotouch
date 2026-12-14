@@ -22,6 +22,25 @@ const stripEmpty = (obj) => {
   return cleaned;
 };
 
+const NAIVE_ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?$/;
+
+const normalizeIsoTimestamps = (value) => {
+  if (typeof value === 'string') {
+    return NAIVE_ISO_RE.test(value) ? `${value}Z` : value;
+  }
+  if (Array.isArray(value)) {
+    return value.map(normalizeIsoTimestamps);
+  }
+  if (value && typeof value === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+      out[k] = normalizeIsoTimestamps(v);
+    }
+    return out;
+  }
+  return value;
+};
+
 const LEAD_SAMPLE = {
   id: '69e000000000000000000001',
   first_name: 'Alex',
@@ -34,6 +53,8 @@ const LEAD_SAMPLE = {
   city: 'New York',
   state: 'NY',
   country: 'United States',
+  created_at: '2026-01-15T12:00:00Z',
+  updated_at: '2026-01-15T12:00:00Z',
 };
 
 const COMPANY_SAMPLE = {
@@ -45,6 +66,8 @@ const COMPANY_SAMPLE = {
   city: 'New York',
   state: 'NY',
   country: 'United States',
+  created_at: '2026-01-15T12:00:00Z',
+  updated_at: '2026-01-15T12:00:00Z',
 };
 
 const LEAD_OUTPUT_FIELDS = [
@@ -62,6 +85,8 @@ const LEAD_OUTPUT_FIELDS = [
   { key: 'state', label: 'State' },
   { key: 'country', label: 'Country' },
   { key: 'notes', label: 'Notes' },
+  { key: 'created_at', label: 'Created At', type: 'datetime' },
+  { key: 'updated_at', label: 'Updated At', type: 'datetime' },
 ];
 
 const COMPANY_OUTPUT_FIELDS = [
@@ -75,12 +100,15 @@ const COMPANY_OUTPUT_FIELDS = [
   { key: 'city', label: 'City' },
   { key: 'state', label: 'State' },
   { key: 'country', label: 'Country' },
+  { key: 'created_at', label: 'Created At', type: 'datetime' },
+  { key: 'updated_at', label: 'Updated At', type: 'datetime' },
 ];
 
 module.exports = {
   BASE_URL,
   LEAD_STATUS_CHOICES,
   stripEmpty,
+  normalizeIsoTimestamps,
   LEAD_SAMPLE,
   COMPANY_SAMPLE,
   LEAD_OUTPUT_FIELDS,
